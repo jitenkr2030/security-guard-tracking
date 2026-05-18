@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "GuardTrack",
+    "slug": "guard-track",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "guardtrack",
+    "splash": {
+      "image": "./assets/images/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0d0d0d"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.securitytracking.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "GuardTrack needs your location to track patrol routes and verify checkpoint check-ins.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "GuardTrack needs background location access to continuously track your patrol even when the app is minimized.",
+        "UIBackgroundModes": ["location"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundColor": "#0d0d0d"
+      },
+      "package": "com.securitytracking.mobile",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "GuardTrack needs continuous location access to track your patrol route and verify checkpoints.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "GuardTrack needs camera access to capture incident photos."
+        }
+      ]
+    ]
+  }
+}
